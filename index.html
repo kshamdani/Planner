@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--CSP-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week Planner</title>
+</head>
+<body>
+<main>
+<section id="lock" class="card" hidden>
+  <h1>Planner locked</h1>
+  <p class="msg">Your data is encrypted on this device. Enter your passphrase to open it.</p>
+  <div class="row"><input id="lockPass" type="password" autocomplete="off" placeholder="Passphrase" class="grow"><button class="primary" id="unlockBtn">Unlock</button></div>
+  <div class="msg" id="lockMsg"></div>
+  <p><button class="danger" id="eraseBtn">Forgot it? Erase all data</button></p>
+</section>
+
+<section id="app" hidden>
+<header>
+  <h1>Week Planner</h1>
+  <div class="row"><button id="lockNow" hidden>Lock now</button><button id="secBtn">Security</button><button id="bakBtn">Backup</button></div>
+</header>
+
+<div class="card" id="secPanel" hidden>
+  <h2>Security</h2>
+  <p class="msg">Data never leaves this browser. Add a passphrase to encrypt it at rest (AES-256-GCM, key derived with PBKDF2). The passphrase is never stored, so <b>if you forget it the data can’t be recovered</b>. An encrypted planner locks itself after 5 minutes of inactivity.</p>
+  <div class="row"><input id="newPass" type="password" autocomplete="new-password" placeholder="New passphrase (8+ characters)"><button id="setPass" class="primary">Set passphrase</button><button id="rmPass" hidden>Remove encryption</button></div>
+  <div class="msg" id="secMsg"></div>
+</div>
+
+<div class="card" id="bakPanel" hidden>
+  <h2>Backup</h2>
+  <p class="msg">Browser storage can be cleared by the browser or by you. Copy the text below somewhere safe. It’s encrypted if you set a passphrase.</p>
+  <textarea id="bakText" placeholder="Backup text appears here, or paste a backup to restore"></textarea>
+  <div class="row gap-top"><button id="bakExport">Show backup</button><button id="bakCopy">Copy</button><button id="bakImport" class="danger">Restore from pasted text (replaces everything)</button></div>
+  <div class="msg" id="bakMsg"></div>
+</div>
+
+<div class="card">
+  <h2 id="formTitle">Add a task</h2>
+  <div class="row">
+    <label>Name<input id="fName" maxlength="60" placeholder="e.g. Gym"></label>
+    <label>Day<select id="fDay"></select></label>
+    <label>Start<input id="fStart" type="time" value="09:00"></label>
+    <label>End<input id="fEnd" type="time" value="10:00"></label>
+    <label>Category<select id="fCat"></select></label>
+    <button class="primary" id="fSave">Add</button><button id="fCancel" hidden>Cancel</button>
+  </div>
+  <div class="msg" id="fMsg">Tasks that run past midnight continue onto the next day (Sunday wraps to Monday).</div>
+</div>
+
+<div class="card">
+  <div class="legend" id="legend"></div>
+  <div class="axis"><div></div><div class="scale" id="scale"></div><div></div></div>
+  <div id="week"></div>
+</div>
+
+<div class="card">
+  <h2>Coach</h2>
+  <ul id="tips"></ul>
+  <h2 class="gap-top">AI coach (optional, runs on your device)</h2>
+  <p class="msg">No account or key needed. The first run downloads a small AI model (about 700 MB, then cached) and needs a recent Chrome or Edge on a laptop or desktop. Your schedule stays on this device.</p>
+  <div class="row"><button class="primary" id="aiRun">Run AI coach</button></div>
+  <div class="msg" id="aiMsg"></div>
+  <div class="ai-out" id="aiOut"></div>
+</div>
+
+<div class="card"><h2>Where your week goes</h2><div id="summary"></div></div>
+<div class="card"><h2>Tasks</h2><div class="scroll"><table id="list"></table></div></div>
+</section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
