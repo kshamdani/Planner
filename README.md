@@ -146,4 +146,4 @@ Issues and pull requests are welcome. Please keep the core promise: **no account
 
 ## License
 
-MIT, or choose your own. Add a `LICENSE` file to match.
+MIT
